@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROMO EST IMMOBILIER</title>
+  <style>
+    :root {
+      --bordeaux: #6d1023;
+      --bordeaux-dark: #500c1a;
+      --gold: #c7a14a;
+      --gold-light: #e5cf93;
+      --green: #1f7a4d;
+      --green-light: #2a9560;
+      --bg: #f7f4ef;
+      --card: #fff;
+      --text: #2f2630;
+      --danger: #9b1c31;
+      --shadow: 0 8px 20px rgba(38, 21, 32, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(180deg, #f9f5ef 0%, #f2ece2 100%);
+      color: var(--text);
+    }
+
+    .hidden { display: none !important; }
+
+    .login-screen {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid #eadfc7;
+      padding: 1rem;
+    }
+
+    .login-card {
+      width: min(520px, 100%);
+      padding: 1.5rem;
+      border-top: 7px solid var(--bordeaux);
+    }
+
+    h1, h2, h3 { margin: 0 0 0.75rem 0; }
+
+    .brand {
+      color: var(--bordeaux);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .subtitle { color: #6d5d65; margin-bottom: 1rem; }
+
+    .field {
+      display: grid;
+      gap: 0.35rem;
+      margin-bottom: 0.8rem;
+    }
+
+    label { font-weight: 600; font-size: 0.94rem; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.62rem 0.7rem;
+      border-radius: 10px;
+      border: 1px solid #d9ccb4;
+      background: #fff;
+      color: #2a2027;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(199, 161, 74, 0.25);
+    }
+
+    textarea { min-height: 92px; resize: vertical; }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 0.62rem 0.9rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.16s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-primary { background: var(--bordeaux); color: #fff; }
+    .btn-primary:hover { background: var(--bordeaux-dark); }
+    .btn-gold { background: var(--gold); color: #2f2430; }
+    .btn-gold:hover { background: var(--gold-light); }
+    .btn-success { background: var(--green); color: #fff; }
+    .btn-success:hover { background: var(--green-light); }
+    .btn-danger { background: var(--danger); color: #fff; }
+
+    .error { color: var(--danger); font-weight: 600; min-height: 1.2rem; }
+
+    .app-shell { min-height: 100vh; }
+
+    header {
+      background: linear-gradient(120deg, var(--bordeaux) 0%, #7f1530 60%, #8f1d3b 100%);
+      color: #fff;
+      padding: 1rem;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .header-meta { font-size: 0.92rem; color: #f8e7bf; }
+
+    .layout {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: #fff;
+      padding: 0.7rem;
+      border-radius: 12px;
+      border: 1px solid #eadfc7;
+      box-shadow: var(--shadow);
+    }
+
+    .tab-btn {
+      background: #f6f1e6;
+      color: #56384a;
+      border: 1px solid #ecd9b4;
+      padding: 0.5rem 0.75rem;
+      border-radius: 9px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .tab-btn.active {
+      background: var(--gold);
+      border-color: #c7962f;
+      color: #2e2128;
+    }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .grid-2 {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.7rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.75rem;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid #eadfc7;
+    }
+
+    th, td {
+      padding: 0.52rem;
+      border-bottom: 1px solid #f0e7d8;
+      text-align: left;
+      font-size: 0.92rem;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f7efe1;
+      color: #5a3c49;
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #fff;
+      background: #707070;
+    }
+
+    .badge.urgent { background: #b2243f; }
+    .badge.high { background: #c07f24; }
+    .badge.normal { background: #2a7d5b; }
+
+    .muted { color: #75656d; font-size: 0.9rem; }
+
+    .summary-cards {
+      display: grid;
+      gap: 0.8rem;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    }
+
+    .summary-item {
+      background: #fff;
+      border: 1px solid #eadfc7;
+      border-left: 6px solid var(--gold);
+      border-radius: 12px;
+      padding: 0.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .summary-value { font-size: 1.3rem; font-weight: 700; color: var(--bordeaux); }
+
+    .empty {
+      padding: 0.7rem;
+      color: #7f7279;
+      font-style: italic;
+      border: 1px dashed #decfb2;
+      border-radius: 8px;
+      margin-top: 0.75rem;
+    }
+
+    #docPreview {
+      background: #fefaf2;
+      border: 1px solid #eadfc7;
+      border-radius: 10px;
+      min-height: 160px;
+      white-space: pre-wrap;
+      padding: 0.8rem;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+  </style>
+</head>
+<body>
+  <section id="loginScreen" class="login-screen">
+    <div class="card login-card">
+      <h1 class="brand">PROMO EST IMMOBILIER</h1>
+      <p class="subtitle">Connexion sécurisée à l’outil interne</p>
+      <div class="field">
+        <label for="loginUser">Utilisateur</label>
+        <select id="loginUser">
+          <option value="">-- Sélectionner --</option>
+          <option value="direction">Direction</option>
+          <option value="commercial">Commercial</option>
+          <option value="assistante">Assistante</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="loginCode">Code d’accès</label>
+        <input id="loginCode" type="password" placeholder="Code" />
+      </div>
+      <div class="toolbar">
+        <button id="loginBtn" class="btn btn-primary" type="button">Accéder</button>
+      </div>
+      <p id="loginError" class="error" aria-live="polite"></p>
+      <p class="muted">Astuce démo : direction / 1234, commercial / 5678, assistante / 0000</p>
+    </div>
+  </section>
+
+  <section id="appShell" class="app-shell hidden">
+    <header>
+      <div class="header-row">
+        <div>
+          <h2>PROMO EST IMMOBILIER</h2>
+          <div id="sessionInfo" class="header-meta"></div>
+        </div>
+        <button id="logoutBtn" class="btn btn-gold" type="button">Déconnexion</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <nav class="tabs" id="tabNav">
+        <button class="tab-btn active" data-target="dashboard">Tableau de bord</button>
+        <button class="tab-btn" data-target="messages">Messages / Contacts</button>
+        <button class="tab-btn" data-target="contacts">Contacts</button>
+        <button class="tab-btn" data-target="biens">Biens / Dossiers</button>
+        <button class="tab-btn" data-target="documents">Documents</button>
+      </nav>
+
+      <section id="dashboard" class="page active">
+        <h3>Tableau de bord</h3>
+        <p class="muted">Vue synthétique de l’activité de l’agence.</p>
+        <div class="summary-cards" id="summaryCards"></div>
+        <div class="toolbar">
+          <button class="btn btn-primary" data-quick-nav="messages">Nouveau message</button>
+          <button class="btn btn-success" data-quick-nav="contacts">Nouveau contact</button>
+          <button class="btn btn-gold" data-quick-nav="biens">Nouveau bien</button>
+        </div>
+      </section>
+
+      <section id="messages" class="page">
+        <h3>Messages / Prises de contact</h3>
+        <div class="grid-2">
+          <div class="card">
+            <input type="hidden" id="msgId" />
+            <div class="field"><label for="msgPour">Pour qui</label><input id="msgPour" /></div>
+            <div class="grid-2">
+              <div class="field"><label for="msgNom">Nom</label><input id="msgNom" /></div>
+              <div class="field"><label for="msgPrenom">Prénom</label><input id="msgPrenom" /></div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label for="msgTel">Téléphone</label><input id="msgTel" /></div>
+              <div class="field"><label for="msgEmail">Email</label><input id="msgEmail" type="email" /></div>
+            </div>
+            <div class="field"><label for="msgMotif">Motif</label><input id="msgMotif" /></div>
+            <div class="field"><label for="msgContent">Message</label><textarea id="msgContent"></textarea></div>
+            <div class="field"><label for="msgBien">Bien concerné</label><input id="msgBien" /></div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="msgPriorite">Priorité</label>
+                <select id="msgPriorite"><option>Normale</option><option>Haute</option><option>Urgente</option></select>
+              </div>
+              <div class="field">
+                <label for="msgStatut">Statut</label>
+                <select id="msgStatut"><option>Nouveau</option><option>En cours</option><option>Traité</option></select>
+              </div>
+            </div>
+            <div class="toolbar">
+              <button id="saveMsgBtn" class="btn btn-primary" type="button">Enregistrer</button>
+              <button id="resetMsgBtn" class="btn" type="button">Réinitialiser</button>
+            </div>
+            <p id="msgStatus" class="muted"></p>
+          </div>
+          <div>
+            <input id="msgSearch" placeholder="Rechercher un message..." />
+            <div id="messageListWrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contacts" class="page">
+        <h3>Contacts</h3>
+        <div class="grid-2">
+          <div class="card">
+            <input type="hidden" id="contactId" />
+            <div class="field"><label for="contactNom">Nom complet</label><input id="contactNom" /></div>
+            <div class="field"><label for="contactTel">Téléphone</label><input id="contactTel" /></div>
+            <div class="field"><label for="contactEmail">Email</label><input id="contactEmail" type="email" /></div>
+            <div class="field"><label for="contactType">Type</label><input id="contactType" placeholder="Client, Propriétaire, Notaire..." /></div>
+            <div class="toolbar">
+              <button id="saveContactBtn" class="btn btn-success" type="button">Enregistrer</button>
+              <button id="resetContactBtn" class="btn" type="button">Réinitialiser</button>
+            </div>
+          </div>
+          <div id="contactListWrap"></div>
+        </div>
+      </section>
+
+      <section id="biens" class="page">
+        <h3>Biens / Dossiers</h3>
+        <div class="grid-2">
+          <div class="card">
+            <input type="hidden" id="bienId" />
+            <div class="field"><label for="bienRef">Référence</label><input id="bienRef" /></div>
+            <div class="field"><label for="bienAdresse">Adresse</label><input id="bienAdresse" /></div>
+            <div class="grid-2">
+              <div class="field"><label for="bienType">Type</label><input id="bienType" placeholder="Appartement, Maison..." /></div>
+              <div class="field"><label for="bienPrix">Prix (€)</label><input id="bienPrix" type="number" /></div>
+            </div>
+            <div class="field"><label for="bienStatut">Statut</label><select id="bienStatut"><option>Disponible</option><option>Option</option><option>Vendu</option></select></div>
+            <div class="toolbar">
+              <button id="saveBienBtn" class="btn btn-gold" type="button">Enregistrer</button>
+              <button id="resetBienBtn" class="btn" type="button">Réinitialiser</button>
+            </div>
+          </div>
+          <div id="bienListWrap"></div>
+        </div>
+      </section>
+
+      <section id="documents" class="page">
+        <h3>Documents</h3>
+        <div class="grid-2">
+          <div class="card">
+            <div class="field"><label for="docType">Type de document</label><input id="docType" placeholder="Mandat, Compte-rendu..." /></div>
+            <div class="field"><label for="docDest">Destinataire</label><input id="docDest" /></div>
+            <div class="field"><label for="docObjet">Objet</label><input id="docObjet" /></div>
+            <div class="field"><label for="docBody">Contenu</label><textarea id="docBody"></textarea></div>
+            <div class="toolbar">
+              <button id="previewDocBtn" class="btn btn-primary" type="button">Aperçu</button>
+              <button id="printDocBtn" class="btn btn-success" type="button">Imprimer</button>
+              <button id="pdfDocBtn" class="btn btn-gold" type="button">Export PDF</button>
+              <button id="mailDocBtn" class="btn" type="button">Envoyer mail</button>
+            </div>
+          </div>
+          <div>
+            <h4>Aperçu</h4>
+            <div id="docPreview">Aucun aperçu pour le moment.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const APP_KEYS = {
+        session: 'promoest.session',
+        messages: 'promoest.messages',
+        contacts: 'promoest.contacts',
+        biens: 'promoest.biens'
+      };
+
+      const memoryStore = new Map();
+
+      const safeStorage = {
+        get(key, fallback = []) {
+          try {
+            const raw = localStorage.getItem(key);
+            if (!raw) return fallback;
+            return JSON.parse(raw);
+          } catch {
+            return memoryStore.has(key) ? memoryStore.get(key) : fallback;
+          }
+        },
+        set(key, value) {
+          try {
+            localStorage.setItem(key, JSON.stringify(value));
+            return true;
+          } catch {
+            memoryStore.set(key, value);
+            return false;
+          }
+        },
+        remove(key) {
+          try {
+            localStorage.removeItem(key);
+          } catch {
+            memoryStore.delete(key);
+          }
+        }
+      };
+
+      const state = {
+        session: safeStorage.get(APP_KEYS.session, null),
+        messages: safeStorage.get(APP_KEYS.messages, []),
+        contacts: safeStorage.get(APP_KEYS.contacts, []),
+        biens: safeStorage.get(APP_KEYS.biens, [])
+      };
+
+      const users = {
+        direction: '1234',
+        commercial: '5678',
+        assistante: '0000'
+      };
+
+      const q = (sel) => document.querySelector(sel);
+
+      const ui = {
+        loginScreen: q('#loginScreen'),
+        appShell: q('#appShell'),
+        loginUser: q('#loginUser'),
+        loginCode: q('#loginCode'),
+        loginBtn: q('#loginBtn'),
+        loginError: q('#loginError'),
+        sessionInfo: q('#sessionInfo'),
+        logoutBtn: q('#logoutBtn'),
+        tabButtons: [...document.querySelectorAll('.tab-btn')],
+        pages: [...document.querySelectorAll('.page')],
+        summaryCards: q('#summaryCards')
+      };
+
+      function init() {
+        bindEvents();
+        renderAll();
+        restoreSession();
+      }
+
+      function bindEvents() {
+        ui.loginBtn.addEventListener('click', login);
+        [ui.loginUser, ui.loginCode].forEach(el => el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') login();
+        }));
+        ui.logoutBtn.addEventListener('click', logout);
+
+        ui.tabButtons.forEach(btn => {
+          btn.addEventListener('click', () => activateTab(btn.dataset.target));
+        });
+
+        document.querySelectorAll('[data-quick-nav]').forEach(btn => {
+          btn.addEventListener('click', () => activateTab(btn.dataset.quickNav));
+        });
+
+        q('#saveMsgBtn').addEventListener('click', saveMessage);
+        q('#resetMsgBtn').addEventListener('click', () => resetMessageForm());
+        q('#msgSearch').addEventListener('input', renderMessages);
+
+        q('#saveContactBtn').addEventListener('click', saveContact);
+        q('#resetContactBtn').addEventListener('click', () => resetContactForm());
+
+        q('#saveBienBtn').addEventListener('click', saveBien);
+        q('#resetBienBtn').addEventListener('click', () => resetBienForm());
+
+        q('#previewDocBtn').addEventListener('click', previewDocument);
+        q('#printDocBtn').addEventListener('click', printDocument);
+        q('#pdfDocBtn').addEventListener('click', exportPdf);
+        q('#mailDocBtn').addEventListener('click', sendMail);
+      }
+
+      function restoreSession() {
+        if (state.session?.user) {
+          showApp(state.session.user);
+        } else {
+          showLogin();
+        }
+      }
+
+      function login() {
+        const user = ui.loginUser.value.trim();
+        const code = ui.loginCode.value.trim();
+
+        if (!user || !code) {
+          ui.loginError.textContent = 'Veuillez sélectionner un utilisateur et saisir le code.';
+          return;
+        }
+
+        if (users[user] !== code) {
+          ui.loginError.textContent = 'Code invalide. Vérifiez vos identifiants.';
+          return;
+        }
+
+        ui.loginError.textContent = '';
+        state.session = { user, loginAt: new Date().toISOString() };
+        safeStorage.set(APP_KEYS.session, state.session);
+        showApp(user);
+      }
+
+      function logout() {
+        state.session = null;
+        safeStorage.remove(APP_KEYS.session);
+        ui.loginCode.value = '';
+        ui.loginUser.value = '';
+        showLogin();
+      }
+
+      function showLogin() {
+        ui.loginScreen.classList.remove('hidden');
+        ui.appShell.classList.add('hidden');
+      }
+
+      function showApp(user) {
+        ui.sessionInfo.textContent = `Connecté : ${capitalize(user)} • ${new Date().toLocaleString('fr-FR')}`;
+        ui.loginScreen.classList.add('hidden');
+        ui.appShell.classList.remove('hidden');
+        activateTab('dashboard');
+        renderAll();
+      }
+
+      function activateTab(targetId) {
+        ui.pages.forEach(p => p.classList.toggle('active', p.id === targetId));
+        ui.tabButtons.forEach(b => b.classList.toggle('active', b.dataset.target === targetId));
+      }
+
+      function saveMessage() {
+        const data = {
+          id: q('#msgId').value || crypto.randomUUID(),
+          pour: q('#msgPour').value.trim(),
+          nom: q('#msgNom').value.trim(),
+          prenom: q('#msgPrenom').value.trim(),
+          tel: q('#msgTel').value.trim(),
+          email: q('#msgEmail').value.trim(),
+          motif: q('#msgMotif').value.trim(),
+          content: q('#msgContent').value.trim(),
+          bien: q('#msgBien').value.trim(),
+          priorite: q('#msgPriorite').value,
+          statut: q('#msgStatut').value,
+          date: new Date().toISOString()
+        };
+
+        if (!data.pour || !data.nom || !data.tel || !data.content) {
+          q('#msgStatus').textContent = 'Champs requis: Pour qui, Nom, Téléphone, Message.';
+          return;
+        }
+
+        const idx = state.messages.findIndex(m => m.id === data.id);
+        if (idx >= 0) state.messages[idx] = { ...state.messages[idx], ...data };
+        else state.messages.unshift(data);
+
+        safeStorage.set(APP_KEYS.messages, state.messages);
+        q('#msgStatus').textContent = idx >= 0 ? 'Message modifié.' : 'Message enregistré.';
+        resetMessageForm(true);
+        renderMessages();
+        renderDashboard();
+      }
+
+      function renderMessages() {
+        const wrap = q('#messageListWrap');
+        const filter = q('#msgSearch').value.trim().toLowerCase();
+        const list = state.messages.filter(m => {
+          const hay = `${m.nom} ${m.prenom} ${m.tel} ${m.email} ${m.motif} ${m.content}`.toLowerCase();
+          return !filter || hay.includes(filter);
+        });
+
+        if (!list.length) {
+          wrap.innerHTML = '<div class="empty">Aucun message enregistré.</div>';
+          return;
+        }
+
+        const rows = list.map(m => `
+          <tr>
+            <td>${escapeHtml(formatDate(m.date))}</td>
+            <td>${escapeHtml(`${m.nom} ${m.prenom || ''}`.trim())}<br><span class="muted">${escapeHtml(m.tel)}</span></td>
+            <td>${escapeHtml(m.motif || '-')}</td>
+            <td>${priorityBadge(m.priorite)}</td>
+            <td>${escapeHtml(m.statut)}</td>
+            <td>
+              <button class="btn" data-act="edit-msg" data-id="${m.id}">Modifier</button>
+              <button class="btn btn-danger" data-act="del-msg" data-id="${m.id}">Supprimer</button>
+            </td>
+          </tr>
+        `).join('');
+
+        wrap.innerHTML = `<table><thead><tr><th>Date</th><th>Contact</th><th>Motif</th><th>Priorité</th><th>Statut</th><th>Actions</th></tr></thead><tbody>${rows}</tbody></table>`;
+
+        wrap.querySelectorAll('[data-act="edit-msg"]').forEach(btn => btn.addEventListener('click', () => editMessage(btn.dataset.id)));
+        wrap.querySelectorAll('[data-act="del-msg"]').forEach(btn => btn.addEventListener('click', () => deleteMessage(btn.dataset.id)));
+      }
+
+      function editMessage(id) {
+        const m = state.messages.find(x => x.id === id);
+        if (!m) return;
+        q('#msgId').value = m.id;
+        q('#msgPour').value = m.pour || '';
+        q('#msgNom').value = m.nom || '';
+        q('#msgPrenom').value = m.prenom || '';
+        q('#msgTel').value = m.tel || '';
+        q('#msgEmail').value = m.email || '';
+        q('#msgMotif').value = m.motif || '';
+        q('#msgContent').value = m.content || '';
+        q('#msgBien').value = m.bien || '';
+        q('#msgPriorite').value = m.priorite || 'Normale';
+        q('#msgStatut').value = m.statut || 'Nouveau';
+        q('#msgStatus').textContent = 'Mode modification activé.';
+      }
+
+      function deleteMessage(id) {
+        if (!confirm('Supprimer ce message ?')) return;
+        state.messages = state.messages.filter(m => m.id !== id);
+        safeStorage.set(APP_KEYS.messages, state.messages);
+        renderMessages();
+        renderDashboard();
+      }
+
+      function resetMessageForm(keepStatus = false) {
+        ['#msgId','#msgPour','#msgNom','#msgPrenom','#msgTel','#msgEmail','#msgMotif','#msgContent','#msgBien'].forEach(sel => q(sel).value = '');
+        q('#msgPriorite').value = 'Normale';
+        q('#msgStatut').value = 'Nouveau';
+        if (!keepStatus) q('#msgStatus').textContent = '';
+      }
+
+      function saveContact() {
+        const data = {
+          id: q('#contactId').value || crypto.randomUUID(),
+          nom: q('#contactNom').value.trim(),
+          tel: q('#contactTel').value.trim(),
+          email: q('#contactEmail').value.trim(),
+          type: q('#contactType').value.trim()
+        };
+        if (!data.nom || !data.tel) return alert('Nom et téléphone sont obligatoires.');
+        const idx = state.contacts.findIndex(c => c.id === data.id);
+        if (idx >= 0) state.contacts[idx] = data; else state.contacts.unshift(data);
+        safeStorage.set(APP_KEYS.contacts, state.contacts);
+        resetContactForm();
+        renderContacts();
+        renderDashboard();
+      }
+
+      function renderContacts() {
+        const wrap = q('#contactListWrap');
+        if (!state.contacts.length) {
+          wrap.innerHTML = '<div class="empty">Aucun contact enregistré.</div>';
+          return;
+        }
+        wrap.innerHTML = `<table><thead><tr><th>Nom</th><th>Téléphone</th><th>Email</th><th>Type</th><th>Actions</th></tr></thead><tbody>${state.contacts.map(c => `
+          <tr>
+            <td>${escapeHtml(c.nom)}</td><td>${escapeHtml(c.tel)}</td><td>${escapeHtml(c.email || '-')}</td><td>${escapeHtml(c.type || '-')}</td>
+            <td>
+              <button class="btn" data-act="edit-contact" data-id="${c.id}">Modifier</button>
+              <button class="btn btn-danger" data-act="del-contact" data-id="${c.id}">Supprimer</button>
+            </td>
+          </tr>`).join('')}</tbody></table>`;
+        wrap.querySelectorAll('[data-act="edit-contact"]').forEach(b => b.addEventListener('click', () => editContact(b.dataset.id)));
+        wrap.querySelectorAll('[data-act="del-contact"]').forEach(b => b.addEventListener('click', () => deleteContact(b.dataset.id)));
+      }
+
+      function editContact(id) {
+        const c = state.contacts.find(x => x.id === id); if (!c) return;
+        q('#contactId').value = c.id;
+        q('#contactNom').value = c.nom;
+        q('#contactTel').value = c.tel;
+        q('#contactEmail').value = c.email || '';
+        q('#contactType').value = c.type || '';
+      }
+
+      function deleteContact(id) {
+        if (!confirm('Supprimer ce contact ?')) return;
+        state.contacts = state.contacts.filter(c => c.id !== id);
+        safeStorage.set(APP_KEYS.contacts, state.contacts);
+        renderContacts();
+        renderDashboard();
+      }
+
+      function resetContactForm() {
+        ['#contactId','#contactNom','#contactTel','#contactEmail','#contactType'].forEach(sel => q(sel).value = '');
+      }
+
+      function saveBien() {
+        const data = {
+          id: q('#bienId').value || crypto.randomUUID(),
+          ref: q('#bienRef').value.trim(),
+          adresse: q('#bienAdresse').value.trim(),
+          type: q('#bienType').value.trim(),
+          prix: Number(q('#bienPrix').value || 0),
+          statut: q('#bienStatut').value
+        };
+        if (!data.ref || !data.adresse) return alert('Référence et adresse obligatoires.');
+        const idx = state.biens.findIndex(b => b.id === data.id);
+        if (idx >= 0) state.biens[idx] = data; else state.biens.unshift(data);
+        safeStorage.set(APP_KEYS.biens, state.biens);
+        resetBienForm();
+        renderBiens();
+        renderDashboard();
+      }
+
+      function renderBiens() {
+        const wrap = q('#bienListWrap');
+        if (!state.biens.length) {
+          wrap.innerHTML = '<div class="empty">Aucun bien / dossier enregistré.</div>';
+          return;
+        }
+        wrap.innerHTML = `<table><thead><tr><th>Réf</th><th>Adresse</th><th>Type</th><th>Prix</th><th>Statut</th><th>Actions</th></tr></thead><tbody>${state.biens.map(b => `
+          <tr>
+            <td>${escapeHtml(b.ref)}</td><td>${escapeHtml(b.adresse)}</td><td>${escapeHtml(b.type || '-')}</td><td>${escapeHtml(formatCurrency(b.prix))}</td><td>${escapeHtml(b.statut)}</td>
+            <td><button class="btn" data-act="edit-bien" data-id="${b.id}">Modifier</button> <button class="btn btn-danger" data-act="del-bien" data-id="${b.id}">Supprimer</button></td>
+          </tr>`).join('')}</tbody></table>`;
+        wrap.querySelectorAll('[data-act="edit-bien"]').forEach(b => b.addEventListener('click', () => editBien(b.dataset.id)));
+        wrap.querySelectorAll('[data-act="del-bien"]').forEach(b => b.addEventListener('click', () => deleteBien(b.dataset.id)));
+      }
+
+      function editBien(id) {
+        const b = state.biens.find(x => x.id === id); if (!b) return;
+        q('#bienId').value = b.id;
+        q('#bienRef').value = b.ref;
+        q('#bienAdresse').value = b.adresse;
+        q('#bienType').value = b.type || '';
+        q('#bienPrix').value = b.prix || '';
+        q('#bienStatut').value = b.statut || 'Disponible';
+      }
+
+      function deleteBien(id) {
+        if (!confirm('Supprimer ce bien/dossier ?')) return;
+        state.biens = state.biens.filter(b => b.id !== id);
+        safeStorage.set(APP_KEYS.biens, state.biens);
+        renderBiens();
+        renderDashboard();
+      }
+
+      function resetBienForm() {
+        ['#bienId','#bienRef','#bienAdresse','#bienType','#bienPrix'].forEach(sel => q(sel).value = '');
+        q('#bienStatut').value = 'Disponible';
+      }
+
+      function previewDocument() {
+        q('#docPreview').textContent = buildDocumentText();
+      }
+
+      function printDocument() {
+        const content = buildDocumentText();
+        openPrintWindow(content, false);
+      }
+
+      function exportPdf() {
+        const content = buildDocumentText();
+        openPrintWindow(content, true);
+      }
+
+      function openPrintWindow(content, pdfMode) {
+        const w = window.open('', '_blank', 'width=900,height=700');
+        if (!w) return alert('Autorisez les popups pour imprimer/exporter.');
+        w.document.write(`<!DOCTYPE html><html lang="fr"><head><title>${pdfMode ? 'Export PDF' : 'Impression'} - PROMO EST</title><style>body{font-family:Arial, sans-serif; padding:30px; white-space:pre-wrap;} h1{color:#6d1023;} @media print { .hint{display:none;} }</style></head><body><h1>PROMO EST IMMOBILIER</h1><p class="hint">${pdfMode ? 'Choisissez "Enregistrer en PDF" dans la fenêtre d\'impression.' : 'Impression document.'}</p><div>${escapeHtml(content).replace(/\n/g,'<br>')}</div></body></html>`);
+        w.document.close();
+        w.focus();
+        w.print();
+      }
+
+      function sendMail() {
+        const subject = encodeURIComponent(q('#docObjet').value.trim() || 'Document agence immobilière');
+        const body = encodeURIComponent(buildDocumentText());
+        window.location.href = `mailto:?subject=${subject}&body=${body}`;
+      }
+
+      function buildDocumentText() {
+        const type = q('#docType').value.trim();
+        const dest = q('#docDest').value.trim();
+        const objet = q('#docObjet').value.trim();
+        const body = q('#docBody').value.trim();
+        return `Type: ${type || '-'}\nDestinataire: ${dest || '-'}\nObjet: ${objet || '-'}\nDate: ${new Date().toLocaleDateString('fr-FR')}\n\n${body || '(Contenu vide)'}`;
+      }
+
+      function renderDashboard() {
+        const items = [
+          { label: 'Messages', value: state.messages.length },
+          { label: 'Contacts', value: state.contacts.length },
+          { label: 'Biens / Dossiers', value: state.biens.length },
+          { label: 'Demandes urgentes', value: state.messages.filter(m => m.priorite === 'Urgente').length }
+        ];
+
+        ui.summaryCards.innerHTML = items.map(item => `
+          <article class="summary-item">
+            <div class="muted">${item.label}</div>
+            <div class="summary-value">${item.value}</div>
+          </article>
+        `).join('');
+      }
+
+      function renderAll() {
+        renderMessages();
+        renderContacts();
+        renderBiens();
+        renderDashboard();
+      }
+
+      function priorityBadge(priority) {
+        const p = (priority || 'Normale').toLowerCase();
+        const cls = p.includes('urg') ? 'urgent' : p.includes('haut') ? 'high' : 'normal';
+        return `<span class="badge ${cls}">${escapeHtml(priority || 'Normale')}</span>`;
+      }
+
+      function formatDate(iso) {
+        try { return new Date(iso).toLocaleString('fr-FR'); } catch { return '-'; }
+      }
+
+      function formatCurrency(value) {
+        return Number(value || 0).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
+      }
+
+      function capitalize(text) {
+        return text ? text.charAt(0).toUpperCase() + text.slice(1) : '';
+      }
+
+      function escapeHtml(str = '') {
+        return String(str)
+          .replaceAll('&', '&amp;')
+          .replaceAll('<', '&lt;')
+          .replaceAll('>', '&gt;')
+          .replaceAll('"', '&quot;')
+          .replaceAll("'", '&#039;');
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>
